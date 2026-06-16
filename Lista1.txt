@@ -1,0 +1,116 @@
+1 - Seja G = (V, E) um grafo com n vértices e m arestas. Mostre que:
+    a - m ≤ n(n−1)/2.
+        O maior número possível de arestas para um grafo simples é o número de arestas
+        de um grafo completo, ou seja, para todo par de vértices (x, y), existe uma aresta xy
+        conectando eles. Ou seja, o número máximo de arestas é o número máximo de pares de vértices,
+        que podemos calcular utilizando combinação (n 2), que resulta em n(n-1)/2
+    
+    b - Em um grafo bipartido, arestas só podem ligar vértices de conjuntos diferentes,
+        ou seja, não podemos ter arestas dentro de A ou dentro de B, assim, o número má-
+        ximo de arestas para esse grafo ocorre quando todos os vértices de A conectam com
+        todos de B, ou seja, sendo a = número de vértices de A e b = número de vértices de B,
+        o número de arestas máximo é a * b. porém a + b = n.
+        Maximizando a * b temos:
+        b = n - a 
+        m = a(n - a)
+        m = na - a^2 (parábola cujo máximo ocorre em a=n/2)
+        a = b = n/2
+        substituindo... -> m = n/2 * n/2 = n^2/4
+    
+2. Classifique cada uma das afirmações como Verdadeira ou Falsa, justificando
+convenientemente:
+    (a) Se G e H têm o mesmo número de vértices e o mesmo número de arestas
+    então eles são isomorfos. Resposta: Falso pois para serem isomorfos precisamos
+    de uma função bijetora de G para H.
+
+    (b) Se G e H são isomorfos então eles têm o mesmo número de vértices e o
+    mesmo número de arestas. Resposta: Verdadeira. Dada a definição de isomorfo.
+
+    (c) Se G e H são isomorfos então eles têm a mesma sequência de graus. Resposta:
+    Verdadeira, já que em grafos isomorfos conseguimos associar cada vértice do grafo G 
+    a um vértice do grafo H, e obrigatoriamente essa associação mantém o grau de cada vértice.
+
+    (d) Se G e H têm a mesma sequência de graus então eles são isomorfos. Resposta: Falso.
+    Podemos ter grafos com mesma sequência de graus, que não conseguimos encontrar função bijetora
+    de associação dos vértices.
+    
+3 - 
+    a - Desenho
+    b - Q1 = 2 arestas 2 vértices
+        Q2 - 4 arestas 4 vértices
+        Q3 - 12 arestas 8 vértices
+        Q4 - 32 arestas 16 vértices
+    c - vértices = 2^k, arestas = k2^(k-1)
+    d - se dois vértices são adjacentes em Qk, eles diferem exatamente uma coordenada, logo
+    o número de 1s muda em + ou - 1, ou seja, podemos dividir os vértices em dois grupos, o 
+    com quantidade par de 1s e quantidade ímpar de 1s, assim podemos verificar que todo vértice
+    "par" se conecta apenas com ímpares e vice versa, e isso garante bipartição.
+
+4 - Analisando todos os graus possíveis de um grafo, veremos que 0 <= d(v) <= n-1,
+    ou seja, n possibilidades, porém se tivermos um grafo com grau n - 1, não podemos
+    ter grafo com grau 0. logo somente podemos ter n - 1 possibilidades de grau, para  n vértices,
+    assim, dois vértices obrigatoriamente terão o mesmo grau.
+
+5 - Como o grau máximo é n - 2, existe um vértice v tal que d(v) = n -2, ou seja, está
+    conectado em todos os vértices - 1. E o diâmetro é 2, ou seja, a distância entre quaisquer dois
+    vértices é no máximo 2.
+    Seja u o único não adjacente a v, existe um vértice w tal que v - w - u é um caminho.
+    v tem n - 2 vizinho, assim já temos n - 2 arestas. Para manter o diâmetro 2, u precista estar a distância
+    no máximo 2 de todos os vizinhos de v, para isso conectamos u a todos vizinhos de v.
+    d(u) >= n - 2, mas como u não pode se ligar a v, d(u) > = n - 3.
+    Ou seja existem pelo menos n-2 arestas incidentes a v e pelo menos n-2 arestas incidentes a u,
+    então m >= (n-2) + (n-2) = m >= 2n-4
+
+6 - Supondo por contradição que G não é conexo:
+    Seja C1 e C2 duas componentes conexas em que |C1| = a, |C2| = b, 
+    a + b <= n.
+    como não há arestas entre componentes diferentes, sendo v um vértice de C1:
+    d(v) <= a - 1.
+    mas como v é qualquer vértice então grau mínimo de G é a - 1.
+    Pensando na menor componente, a <= n/2, logo a - 1 < = n/2 - 1,
+    assim grau mínimo de G <= n/2 - 1, porém isso é contradição, pois o enunciado afirma que
+    o grau minimo é > n/2 - 1, logo, é conexo.
+
+7 - Exiba um grafo (n/2 − 1)-regular desconexo, para n par.
+    Resposta: se é desconexo, nem todos vértices estão ligados, se é k-regular, todos os vértices tem grau
+    k, e nosso k é (n/2 - 1). Para exibir um grafo desta forma, dividimos o grafo em 2 subgrafos não conectados
+    um no outro, e cada subgrafo desse é completo. Em um grafo comum completo, o grau dos vértices é n - 1, como 
+    nossos subgrafos tem n/2 vértices, o grau deles será n/2 - 1, exatamente o que a questão pede.
+
+8 - Mostre que todo grafo com n vértices é isomorfo a um subgrafo de Kn.
+    Resposta: um grafo Kn é um grafo completo com n vértices, e um subgrafo de Kn é um conjunto de vértices e arestas pertencentes
+    a Kn, mas não são necessariamente todos os vértices e arestas. Um grafo com n vértices sempre estará contido em um subgrafo de Kn,
+    pois se completamos todos os vértices do grafo original com arestas, obtemos Kn.
+
+9 - Mostre que todo subgrafo induzido de um grafo completo é completo.
+    Resposta: pela definição de subgrafo induzido, quando selecionamos um grupo de vértices do grafo original, obrigatoriamente
+    precisamos incluir todas as arestas conectadas a esses vértices no grafo original também, como o grafo original da questão é
+    um grafo completo, quando escolhemos um subgrafo induzido deste grafo completo, ele também é completo pois também tem todas as
+    arestas.
+
+10 - Todo subgrafo de um grafo bipartido é bipartido.
+    Resposta: Um grafo bipartido é um grafo em que podemos separar dois grupos de vértices, e todas as arestas do grupo 1 só
+    se conectam com arestas do grupo 2. Assim, se selecionamos um subgrafo deste grafo bipartido, não geramos arestas adicionais dentro
+    dos grupos divididos originalmente, então continuamos conseguindo separar pelos mesmos grupos. E no caso de selecionarmos um subgrafo
+    somente possuindo vértices de um dos grupos, nenhum desses vértices se conecta então continuamos podendo dividir em 2 grupos que não
+    tem arestas entre si, ou seja, bipartido
+
+11 - O grafo linha de um grafo G é o grafo L(G) com conjunto de vértices igual a E(G) e dois vértices são vizinhos se e somente se elas são 
+    arestas incidentes a um mesmo vértice em G. Mostre que E(L(G)) = somatorio de todos os v: d(v)(d(v)−1)/2.
+    Resposta: selecionando um vértice v de G, ele tem grau d(v). Ou seja, temos d(v) arestas incidentes em v. Dessas d(v) arestas, conseguimos
+    formar arestas em L(G) a cada par delas, ou seja, a quantidade de pares existentes de arestas d(v) é a quantidade de arestas L(G) formadas
+    a partir daquele vértice. Assim, essa quantidade pode ser calculada com combinação: d(v)(d(v) - 1) / 2. Para sabermos a quantidade de arestas
+    em L(v) fazemos um somatório deste termo para cada v do grafo G.
+
+12 - Mostre que dois caminhos quaisquer de comprimento máximo em um grafo G conexo possuem necessariamente algum vértice em comum.
+    Resposta: Por contradição: supondo que temos dois caminhos P e Q de tamanho máximo em G, e não temos vértice comum entre eles, como o grafo é 
+    conexo, existe algum caminho ligando um vértice de P até um vértice de Q. Se construímos um caminho saindo de um extremo de P, passando pelo
+    caminho que conecta P em Q, e depois seguindo ao outro extremo de Q, obrigatoriamente temos um caminho maior que P ou Q, assim, é impossível
+    eles não terem vértice em comum.
+
+13 - Prove que um grafo auto-complementar tem 4k ou 4k + 1 vértices, para k um inteiro não negativo.
+    Resposta: um grafo auto-complementar significa que ele é isomorfo ao seu complemento. Sabemos que um grafo auto-complementar precisa ter o mesmo
+    número de arestas de seu complemento, e se juntamos as arestas de um grafo com as de seu complemento temos um grafo completo.
+    O número de arestas de um grafo completo é n(n-1)/2, então um grafo auto-complementar precisa ter (n(n-1)/2)/2, ou seja, n(n-1)/4.
+    obrigatoriamente n(n-1) precisa ser divisivel por 4. E isso acontece quando temos números da forma 4k, ou 4k + 1, ou seja, grafos auto-complementares
+    precisam obrigatoriamente ter 4k ou 4k + 1 vértices, dois exemplos são P4 e C5.
